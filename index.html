@@ -1,0 +1,1119 @@
+<!DOCTYPE html>  <html lang="fr">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>Académie Adam's — Atelier Image & Vidéo Créatif</title>  
+<style>  
+  :root{  
+    --bg:#0a0714;  
+    --panel:#151029;  
+    --panel2:#0f0a1f;  
+    --text:#f4ecd8;  
+    --muted:#b8a98a;  
+    --accent:#d4af37;  
+    --accent2:#a855f7;  
+    --accent3:#ec4899;  
+    --border:#2a2140;  
+  }  
+  *{box-sizing:border-box}  
+  body{  
+    margin:0;  
+    font-family:"Georgia","Times New Roman",system-ui,sans-serif;  
+    background:  
+      radial-gradient(circle at top left,#2b1a4d 0,transparent 45%),  
+      radial-gradient(circle at bottom right,#4a2d1a 0,transparent 45%),  
+      var(--bg);  
+    color:var(--text);  
+    min-height:100vh;  
+  }  
+  .app{max-width:1400px;margin:0 auto;padding:18px}  header{
+display:flex;align-items:center;justify-content:space-between;gap:16px;
+margin-bottom:18px;padding:14px 18px;
+background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(168,85,247,.10));
+border:1px solid var(--border);border-radius:20px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+width:56px;height:56px;border-radius:50%;
+background:radial-gradient(circle at 30% 30%,#fff2a8,#d4af37 45%,#7a5c12 100%);
+display:flex;align-items:center;justify-content:center;
+font-weight:900;font-size:1.2rem;color:#2b1a02;letter-spacing:-1px;
+box-shadow:0 0 0 3px rgba(212,175,55,.25),0 0 22px rgba(212,175,55,.55),inset 0 -3px 10px rgba(0,0,0,.35);
+font-family:"Georgia",serif;
+}
+header h1{
+font-size:1.5rem;margin:0;
+background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2));
+-webkit-background-clip:text;background-clip:text;color:transparent;
+letter-spacing:.5px;
+}
+header .tagline{color:var(--muted);font-size:.88rem;font-style:italic}
+header .badge{
+font-size:.75rem;padding:5px 12px;border-radius:999px;
+border:1px solid var(--accent);color:var(--accent);
+background:rgba(212,175,55,.08);letter-spacing:.15em;
+text-transform:uppercase;white-space:nowrap;
+}
+
+main{display:grid;grid-template-columns:340px 1fr;gap:16px}
+@media(max-width:900px){
+main{grid-template-columns:1fr}
+header{flex-direction:column;text-align:center}
+.brand{flex-direction:column}
+}
+.panel{
+background:linear-gradient(180deg,var(--panel),var(--panel2));
+border:1px solid var(--border);border-radius:18px;padding:16px;
+display:flex;flex-direction:column;gap:12px;
+}
+.panel h2{
+font-size:.78rem;margin:6px 0 0;color:var(--accent);
+text-transform:uppercase;letter-spacing:.16em;
+border-bottom:1px solid rgba(212,175,55,.25);padding-bottom:6px;
+}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+input[type="range"]{width:100%;accent-color:var(--accent)}
+input[type="number"]{
+width:100%;background:#120a1f;color:var(--text);
+border:1px solid var(--border);border-radius:10px;
+padding:9px 10px;font-family:inherit;
+}
+select,input[type="color"]{
+width:100%;background:#120a1f;color:var(--text);
+border:1px solid var(--border);border-radius:10px;
+padding:9px 10px;font-family:inherit;
+}
+input[type="color"]{padding:3px;height:38px;cursor:pointer}
+.file{
+background:linear-gradient(90deg,rgba(212,175,55,.18),rgba(168,85,247,.18));
+border:1px dashed rgba(212,175,55,.6);border-radius:14px;
+padding:16px;cursor:pointer;text-align:center;
+color:var(--text);font-weight:600;transition:.2s;
+}
+.file:hover{
+background:linear-gradient(90deg,rgba(212,175,55,.30),rgba(168,85,247,.30));
+border-color:var(--accent);
+}
+.file.small{padding:11px;font-size:.88rem}
+.file input{display:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks label{
+flex-direction:row;align-items:center;gap:8px;
+background:#120a1f;border:1px solid var(--border);
+border-radius:10px;padding:8px;color:var(--text);font-size:.82rem;
+}
+.checks input{accent-color:var(--accent2)}
+.btn{
+border:none;border-radius:12px;padding:11px 12px;
+background:#1e1738;color:var(--text);cursor:pointer;
+font-weight:600;font-family:inherit;transition:.15s;
+border:1px solid var(--border);
+}
+.btn:hover{filter:brightness(1.25);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.primary{
+background:linear-gradient(90deg,var(--accent),var(--accent3));
+color:#1a0d02;border-color:transparent;font-weight:800;
+}
+.btn.video{
+background:linear-gradient(90deg,var(--accent2),var(--accent3));
+color:#fff;border-color:transparent;font-weight:800;
+}
+.btn.active{
+outline:2px solid var(--accent);
+box-shadow:0 0 18px rgba(212,175,55,.55);
+}
+
+/* Gallery */
+.gallery{
+display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+max-height:230px;overflow-y:auto;padding:6px;
+background:#0a0612;border:1px solid var(--border);border-radius:10px;
+}
+.gallery:empty{display:none}
+.gallery-item{
+position:relative;aspect-ratio:1;border-radius:8px;
+overflow:hidden;background:#1a0f2e;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-item .remove-btn{
+position:absolute;top:2px;right:2px;
+background:rgba(0,0,0,.75);color:#fff;border:none;
+width:20px;height:20px;border-radius:50%;
+font-size:14px;line-height:1;cursor:pointer;padding:0;
+display:flex;align-items:center;justify-content:center;
+}
+.gallery-item .remove-btn:hover{background:var(--accent3)}
+.gallery-item .order-num{
+position:absolute;bottom:2px;left:2px;
+background:rgba(0,0,0,.75);color:var(--accent);
+font-size:10px;padding:1px 5px;border-radius:4px;font-weight:700;
+}
+
+.progress-wrap{display:flex;align-items:center;gap:8px}
+.progress-bar{
+flex:1;height:8px;background:#1a0f2e;border-radius:4px;overflow:hidden;
+}
+.progress-fill{
+height:100%;width:0;
+background:linear-gradient(90deg,var(--accent),var(--accent3));
+transition:width .15s;
+}
+.progress-text{
+font-size:.82rem;color:var(--muted);min-width:42px;text-align:right;
+}
+
+.stage{
+background:#06030d;border:1px solid var(--border);
+border-radius:18px;padding:14px;
+display:flex;flex-direction:column;gap:10px;
+min-height:420px;position:relative;
+}
+.stage::before{
+content:"";position:absolute;inset:0;border-radius:18px;
+pointer-events:none;
+background:linear-gradient(135deg,transparent 49%,rgba(212,175,55,.08) 50%,transparent 51%);
+background-size:40px 40px;opacity:.5;
+}
+canvas{
+width:100%;height:auto;max-height:75vh;object-fit:contain;
+border-radius:12px;background:#0b0718;cursor:crosshair;
+touch-action:none;position:relative;z-index:1;
+}
+#status{
+margin:0;color:var(--muted);font-size:.85rem;
+min-height:1.2em;position:relative;z-index:1;font-style:italic;
+}
+#videoResult video{
+width:100%;border-radius:12px;margin-top:8px;
+background:#000;
+}
+#videoResult a.download{
+display:block;text-align:center;text-decoration:none;
+margin-top:10px;
+}
+footer{
+text-align:center;margin-top:20px;color:var(--muted);
+font-size:.8rem;font-style:italic;letter-spacing:.05em;
+}
+footer strong{
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+</style>
+
+</head>  
+<body>  
+<div class="app">  
+  <header>  
+    <div class="brand">  
+      <div class="logo">A'A</div>  
+      <div>  
+        <h1>Académie Adam's</h1>  
+        <div class="tagline">Atelier Image & Vidéo Créatif — Filtres, dessin, diaporama animé</div>  
+      </div>  
+    </div>  
+    <div class="badge">Édition Studio Pro</div>  
+  </header>    <main>  
+    <aside class="panel">  
+      <label class="file">  
+        📤 Importer une image (édition)  
+        <input id="fileInput" type="file" accept="image/*">  
+      </label>  <h2>Presets</h2>  
+  <select id="preset">  
+    <option value="none">Aucun</option>  
+    <option value="retro">Rétro</option>  
+    <option value="cyber">Cyber</option>  
+    <option value="doux">Doux</option>  
+    <option value="noir">Noir & Or</option>  
+    <option value="vapor">Vaporwave</option>  
+    <option value="poster">Poster</option>  
+    <option value="royal">Royal Adam's</option>  
+  </select>  
+
+  <h2>Réglages</h2>  
+  <label>Luminosité  
+    <input type="range" data-key="brightness" min="50" max="150" value="100">  
+  </label>  
+  <label>Contraste  
+    <input type="range" data-key="contrast" min="50" max="200" value="100">  
+  </label>  
+  <label>Saturation  
+    <input type="range" data-key="saturation" min="0" max="250" value="100">  
+  </label>  
+  <label>Flou  
+    <input type="range" data-key="blur" min="0" max="10" step="0.5" value="0">  
+  </label>  
+  <label>Teinte  
+    <input type="range" data-key="hue" min="-180" max="180" value="0">  
+  </label>  
+  <label>Grain  
+    <input type="range" data-key="grain" min="0" max="100" value="0">  
+  </label>  
+  <label>Vignette  
+    <input type="range" data-key="vignette" min="0" max="100" value="0">  
+  </label>  
+
+  <div class="checks">  
+    <label><input type="checkbox" data-key="grayscale"> Noir & blanc</label>  
+    <label><input type="checkbox" data-key="sepia"> Sépia</label>  
+    <label><input type="checkbox" data-key="invert"> Inverser</label>  
+    <label><input type="checkbox" data-key="duotone"> Duotone</label>  
+  </div>  
+
+  <div class="row">  
+    <label>Couleur 1  
+      <input type="color" data-key="duo1" value="#d4af37">  
+    </label>  
+    <label>Couleur 2  
+      <input type="color" data-key="duo2" value="#a855f7">  
+    </label>  
+  </div>  
+
+  <h2>Dessin</h2>  
+  <div class="row">  
+    <label>Couleur  
+      <input id="brushColor" type="color" value="#d4af37">  
+    </label>  
+    <label>Épaisseur  
+      <input id="brushSize" type="range" min="2" max="40" value="8">  
+    </label>  
+  </div>  
+
+  <button id="drawBtn" class="btn">✏️ Activer le dessin</button>  
+  <div class="row">  
+    <button id="randomBtn" class="btn">🎲 Formes aléatoires</button>  
+    <button id="clearBtn" class="btn">🧹 Effacer</button>  
+  </div>  
+
+  <div class="row">  
+    <button id="resetBtn" class="btn">↺ Réinitialiser</button>  
+    <button id="downloadBtn" class="btn primary">💾 Exporter PNG</button>  
+  </div>  
+
+  <!-- ============ VIDÉO ============ -->  
+  <h2>🎬 Vidéo (diaporama animé)</h2>  
+  <label class="file small">  
+    🎞️ Importer des images (plusieurs)  
+    <input id="videoFileInput" type="file" accept="image/*" multiple>  
+  </label>  
+  <div id="videoGallery" class="gallery"></div>  
+
+  <div class="row">  
+    <label>Durée / image (s)  
+      <input id="vidDuration" type="number" min="1" max="15" value="3" step="0.5">  
+    </label>  
+    <label>Transition (s)  
+      <input id="vidTransition" type="number" min="0" max="3" value="0.6" step="0.1">  
+    </label>  
+  </div>  
+  <div class="row">  
+    <label>FPS  
+      <select id="vidFps">  
+        <option value="24">24</option>  
+        <option value="30" selected>30</option>  
+        <option value="60">60</option>  
+      </select>  
+    </label>  
+    <label>Effet  
+      <select id="vidEffect">  
+        <option value="fade">Fondu</option>  
+        <option value="kenburns">Ken Burns (zoom)</option>  
+      </select>  
+    </label>  
+  </div>  
+  <div class="row">  
+    <button id="genVideoBtn" class="btn video" disabled>🎬 Générer la vidéo</button>  
+    <button id="cancelVideoBtn" class="btn" disabled>⏹ Arrêter</button>  
+  </div>  
+  <div id="videoProgressWrap" class="progress-wrap" style="display:none">  
+    <div class="progress-bar"><div id="videoProgressBar" class="progress-fill"></div></div>  
+    <div id="videoProgressText" class="progress-text">0%</div>  
+  </div>  
+  <div id="videoResult"></div>  
+</aside>  
+
+<section class="stage">  
+  <canvas id="canvas" width="1000" height="700"></canvas>  
+  <p id="status">Importez une image pour commencer votre création — Académie Adam's.</p>  
+</section>
+
+  </main>    <footer>  
+    © <strong>Académie Adam's</strong> — Atelier créatif personnel · Toutes les images restent sur votre appareil.  
+  </footer>  
+</div>  <script>  
+/* =====================================================  
+   CANVAS PRINCIPAL — ÉDITION IMAGE  
+===================================================== */  
+const canvas = document.getElementById("canvas");  
+const ctx = canvas.getContext("2d");  
+const statusEl = document.getElementById("status");  
+  
+const DEFAULT_SETTINGS = {  
+  brightness:100, contrast:100, saturation:100, blur:0, hue:0,  
+  grain:0, vignette:0,  
+  grayscale:false, sepia:false, invert:false, duotone:false,  
+  duo1:"#d4af37", duo2:"#a855f7"  
+};  
+  
+const PRESETS = {  
+  none:   { brightness:100,contrast:100,saturation:100,blur:0,hue:0,grain:0,vignette:0,grayscale:false,sepia:false,invert:false,duotone:false },  
+  retro:  { brightness:105,contrast:95,saturation:80,blur:0,hue:-15,grain:35,vignette:45,grayscale:false,sepia:true,invert:false,duotone:false },  
+  cyber:  { brightness:95,contrast:130,saturation:160,blur:0,hue:35,grain:20,vignette:35,grayscale:false,sepia:false,invert:false,duotone:true },  
+  doux:   { brightness:110,contrast:90,saturation:90,blur:1,hue:0,grain:15,vignette:20,grayscale:false,sepia:false,invert:false,duotone:false },  
+  noir:   { brightness:95,contrast:140,saturation:100,blur:0,hue:0,grain:30,vignette:55,grayscale:true,sepia:false,invert:false,duotone:false },  
+  vapor:  { brightness:105,contrast:110,saturation:150,blur:0,hue:60,grain:20,vignette:25,grayscale:false,sepia:false,invert:false,duotone:false },  
+  poster: { brightness:95,contrast:150,saturation:130,blur:0,hue:0,grain:10,vignette:15,grayscale:false,sepia:false,invert:false,duotone:false },  
+  royal:  { brightness:100,contrast:115,saturation:105,blur:0,hue:5,grain:25,vignette:40,grayscale:false,sepia:false,invert:false,duotone:true }  
+};  
+  
+const state = {  
+  img:null, settings:{...DEFAULT_SETTINGS}, preset:"none",  
+  mode:"none", brushColor:"#d4af37", brushSize:8,  
+  strokes:[], shapes:[], drawing:false, currentStroke:null,  
+  noiseCanvas:null  
+};  
+  
+let rafId = null;  
+function scheduleRender(){  
+  if (rafId) return;  
+  rafId = requestAnimationFrame(()=>{ rafId=null; render(); });  
+}  
+  
+function hexToRgb(hex){  
+  const v = hex.replace("#","");  
+  const n = parseInt(v,16);  
+  return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };  
+}  
+  
+function buildFilter(s){  
+  const parts = [  
+    `brightness(${s.brightness}%)`,  
+    `contrast(${s.contrast}%)`,  
+    `saturate(${s.saturation}%)`,  
+    `hue-rotate(${s.hue}deg)`  
+  ];  
+  if (s.blur>0) parts.push(`blur(${s.blur}px)`);  
+  if (s.grayscale) parts.push("grayscale(1)");  
+  if (s.sepia) parts.push("sepia(1)");  
+  if (s.invert) parts.push("invert(1)");  
+  return parts.join(" ");  
+}  
+  
+function applyDuotone(context,w,h,c1,c2){  
+  const imgData = context.getImageData(0,0,w,h);  
+  const d = imgData.data;  
+  const a = hexToRgb(c1), b = hexToRgb(c2);  
+  for (let i=0;i<d.length;i+=4){  
+    const lum = (0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]) / 255;  
+    d[i]   = a.r + (b.r-a.r)*lum;  
+    d[i+1] = a.g + (b.g-a.g)*lum;  
+    d[i+2] = a.b + (b.b-a.b)*lum;  
+  }  
+  context.putImageData(imgData,0,0);  
+}  
+  
+function drawShapes(context,shapes){  
+  context.save();  
+  for (const s of shapes){  
+    context.globalAlpha = s.alpha;  
+    context.fillStyle = s.color;  
+    context.strokeStyle = s.color;  
+    if (s.type==="circle"){  
+      context.beginPath();  
+      context.arc(s.x,s.y,s.r,0,Math.PI*2);  
+      context.fill();  
+    } else {  
+      context.lineWidth = s.lineWidth;  
+      context.beginPath();  
+      context.moveTo(s.x1,s.y1);  
+      context.lineTo(s.x2,s.y2);  
+      context.stroke();  
+    }  
+  }  
+  context.restore();  
+}  
+  
+function drawStrokes(context,strokes){  
+  context.save();  
+  context.lineCap = "round";  
+  context.lineJoin = "round";  
+  for (const stroke of strokes){  
+    const pts = stroke.points;  
+    if (!pts.length) continue;  
+    context.strokeStyle = stroke.color;  
+    context.fillStyle = stroke.color;  
+    context.lineWidth = stroke.size;  
+    if (pts.length===1){  
+      context.beginPath();  
+      context.arc(pts[0].x,pts[0].y,stroke.size/2,0,Math.PI*2);  
+      context.fill();  
+      continue;  
+    }  
+    context.beginPath();  
+    context.moveTo(pts[0].x,pts[0].y);  
+    for (let i=1;i<pts.length;i++) context.lineTo(pts[i].x,pts[i].y);  
+    context.stroke();  
+  }  
+  context.restore();  
+}  
+  
+function getNoiseCanvas(){  
+  if (state.noiseCanvas) return state.noiseCanvas;  
+  const c = document.createElement("canvas");  
+  c.width = c.height = 128;  
+  const nctx = c.getContext("2d");  
+  const id = nctx.createImageData(128,128);  
+  for (let i=0;i<id.data.length;i+=4){  
+    const v = Math.floor(Math.random()*256);  
+    id.data[i]=v; id.data[i+1]=v; id.data[i+2]=v; id.data[i+3]=255;  
+  }  
+  nctx.putImageData(id,0,0);  
+  state.noiseCanvas = c;  
+  return c;  
+}  
+  
+function drawGrain(context,w,h,intensity){  
+  const pattern = context.createPattern(getNoiseCanvas(),"repeat");  
+  context.save();  
+  context.globalCompositeOperation = "overlay";  
+  context.globalAlpha = Math.min(0.6,(intensity/100)*0.45);  
+  context.fillStyle = pattern;  
+  context.fillRect(0,0,w,h);  
+  context.restore();  
+}  
+  
+function drawVignette(context,w,h,intensity){  
+  const g = context.createRadialGradient(  
+    w/2,h/2,Math.min(w,h)*0.2,  
+    w/2,h/2,Math.max(w,h)*0.8  
+  );  
+  g.addColorStop(0,"rgba(0,0,0,0)");  
+  g.addColorStop(1,`rgba(0,0,0,${intensity/100})`);  
+  context.save();  
+  context.fillStyle = g;  
+  context.fillRect(0,0,w,h);  
+  context.restore();  
+}  
+  
+function drawPlaceholder(){  
+  const w = canvas.width, h = canvas.height;  
+  ctx.save();  
+  ctx.clearRect(0,0,w,h);  
+  const bg = ctx.createLinearGradient(0,0,w,h);  
+  bg.addColorStop(0,"#0b0718");  
+  bg.addColorStop(0.5,"#1a0f2e");  
+  bg.addColorStop(1,"#0b0718");  
+  ctx.fillStyle = bg;  
+  ctx.fillRect(0,0,w,h);  
+  ctx.textAlign = "center";  
+  ctx.textBaseline = "middle";  
+  const cx = w/2, cy = h/2 - 60;  
+  const glow = ctx.createRadialGradient(cx,cy,10,cx,cy,130);  
+  glow.addColorStop(0,"rgba(212,175,55,.35)");  
+  glow.addColorStop(1,"rgba(212,175,55,0)");  
+  ctx.fillStyle = glow;  
+  ctx.beginPath(); ctx.arc(cx,cy,130,0,Math.PI*2); ctx.fill();  
+  ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 3;  
+  ctx.beginPath(); ctx.arc(cx,cy,90,0,Math.PI*2); ctx.stroke();  
+  ctx.fillStyle = "#f4ecd8";  
+  ctx.font = "bold 78px Georgia, serif";  
+  ctx.fillText("A'A", cx, cy+6);  
+  ctx.fillStyle = "#d4af37";  
+  ctx.font = "italic 22px Georgia, serif";  
+  ctx.fillText("Académie Adam's", cx, cy+140);  
+  ctx.fillStyle = "#b8a98a";  
+  ctx.font = "16px Georgia, serif";  
+  ctx.fillText("Importez une image pour commencer votre création", cx, cy+180);  
+  ctx.restore();  
+}  
+  
+function render(){  
+  const s = state.settings;  
+  if (!state.img){ drawPlaceholder(); return; }  
+  const w = canvas.width, h = canvas.height;  
+  ctx.save();  
+  ctx.globalCompositeOperation = "source-over";  
+  ctx.globalAlpha = 1;  
+  ctx.clearRect(0,0,w,h);  
+  ctx.filter = buildFilter(s);  
+  ctx.drawImage(state.img,0,0,w,h);  
+  ctx.restore();  
+  if (s.duotone) applyDuotone(ctx,w,h,s.duo1,s.duo2);  
+  drawShapes(ctx,state.shapes);  
+  drawStrokes(ctx,state.strokes);  
+  if (s.grain>0) drawGrain(ctx,w,h,s.grain);  
+  if (s.vignette>0) drawVignette(ctx,w,h,s.vignette);  
+  ctx.save();  
+  ctx.globalAlpha = 0.28;  
+  ctx.fillStyle = "#d4af37";  
+  ctx.font = "italic 14px Georgia, serif";  
+  ctx.textAlign = "right";  
+  ctx.textBaseline = "bottom";  
+  ctx.fillText("Académie Adam's", w-14, h-12);  
+  ctx.restore();  
+}  
+  
+function syncUI(){  
+  document.querySelectorAll("[data-key]").forEach(el=>{  
+    const key = el.dataset.key;  
+    if (el.type==="checkbox") el.checked = !!state.settings[key];  
+    else el.value = state.settings[key];  
+  });  
+  document.getElementById("brushColor").value = state.brushColor;  
+  document.getElementById("brushSize").value = state.brushSize;  
+  document.getElementById("preset").value = state.preset;  
+  const drawBtn = document.getElementById("drawBtn");  
+  drawBtn.classList.toggle("active", state.mode==="draw");  
+  drawBtn.textContent = state.mode==="draw" ? "✋ Désactiver le dessin" : "✏️ Activer le dessin";  
+}  
+  
+function loadImage(file){  
+  const url = URL.createObjectURL(file);  
+  const img = new Image();  
+  img.onload = ()=>{  
+    const maxSize = 1400;  
+    const scale = Math.min(1, maxSize/Math.max(img.width,img.height));  
+    canvas.width = Math.max(1,Math.round(img.width*scale));  
+    canvas.height = Math.max(1,Math.round(img.height*scale));  
+    state.img = img;  
+    state.strokes = [];  
+    state.shapes = [];  
+    render();  
+    statusEl.textContent = `Image chargée (${img.width}×${img.height} px) — à vous de créer ✨`;  
+    URL.revokeObjectURL(url);  
+  };  
+  img.onerror = ()=>{ statusEl.textContent = "Impossible de charger cette image."; URL.revokeObjectURL(url); };  
+  img.src = url;  
+}  
+  
+function applyPreset(name){  
+  state.preset = name;  
+  state.settings = { ...state.settings, ...(PRESETS[name]||PRESETS.none) };  
+  syncUI();  
+  render();  
+}  
+  
+function addRandomShapes(){  
+  if (!state.img){ statusEl.textContent = "Chargez d’abord une image."; return; }  
+  const palettes = [  
+    ["#d4af37","#a855f7","#ec4899","#f4ecd8"],  
+    ["#ffd700","#c084fc","#f472b6","#ffffff"],  
+    ["#fbbf24","#818cf8","#f472b6","#fef3c7"],  
+    ["#ffffff","#b8a98a","#d4af37","#a855f7"]  
+  ];  
+  const palette = palettes[Math.floor(Math.random()*palettes.length)];  
+  const w = canvas.width, h = canvas.height;  
+  for (let i=0;i<14;i++){  
+    const color = palette[Math.floor(Math.random()*palette.length)];  
+    if (Math.random()<0.55){  
+      state.shapes.push({  
+        type:"circle", x:Math.random()*w, y:Math.random()*h,  
+        r:(0.04+Math.random()*0.16)*Math.min(w,h),  
+        color, alpha:0.12+Math.random()*0.30  
+      });  
+    } else {  
+      const x1 = Math.random()*w, y1 = Math.random()*h;  
+      state.shapes.push({  
+        type:"line", x1, y1,  
+        x2:x1+(Math.random()-0.5)*w*0.5,  
+        y2:y1+(Math.random()-0.5)*h*0.5,  
+        color, alpha:0.15+Math.random()*0.35,  
+        lineWidth:2+Math.random()*8  
+      });  
+    }  
+  }  
+  render();  
+  statusEl.textContent = "Formes aléatoires ajoutées.";  
+}  
+  
+function resetAll(){  
+  state.settings = {...DEFAULT_SETTINGS};  
+  state.preset = "none";  
+  state.strokes = []; state.shapes = [];  
+  state.mode = "none";  
+  syncUI(); render();  
+  statusEl.textContent = "Réglages et dessin réinitialisés.";  
+}  
+  
+function mapPointer(e){  
+  const rect = canvas.getBoundingClientRect();  
+  return {  
+    x:(e.clientX-rect.left)*canvas.width/rect.width,  
+    y:(e.clientY-rect.top)*canvas.height/rect.height  
+  };  
+}  
+  
+canvas.addEventListener("pointerdown", e=>{  
+  if (state.mode!=="draw" || !state.img) return;  
+  e.preventDefault();  
+  const p = mapPointer(e);  
+  state.drawing = true;  
+  state.currentStroke = { points:[p], color:state.brushColor, size:Number(state.brushSize) };  
+  state.strokes.push(state.currentStroke);  
+  canvas.setPointerCapture(e.pointerId);  
+  scheduleRender();  
+});  
+canvas.addEventListener("pointermove", e=>{  
+  if (!state.drawing || !state.currentStroke) return;  
+  e.preventDefault();  
+  state.currentStroke.points.push(mapPointer(e));  
+  scheduleRender();  
+});  
+function endDrawing(){ state.drawing=false; state.currentStroke=null; }  
+canvas.addEventListener("pointerup", endDrawing);  
+canvas.addEventListener("pointercancel", endDrawing);  
+  
+document.getElementById("fileInput").addEventListener("change", e=>{  
+  const file = e.target.files[0];  
+  if (file) loadImage(file);  
+});  
+document.getElementById("preset").addEventListener("change", e=>applyPreset(e.target.value));  
+  
+document.querySelectorAll("[data-key]").forEach(el=>{  
+  const key = el.dataset.key;  
+  const handler = ()=>{  
+    if (el.type==="checkbox") state.settings[key] = el.checked;  
+    else if (el.type==="color") state.settings[key] = el.value;  
+    else state.settings[key] = Number(el.value);  
+    scheduleRender();  
+  };  
+  el.addEventListener(el.type==="checkbox"?"change":"input", handler);  
+});  
+  
+document.getElementById("brushColor").addEventListener("input", e=>{ state.brushColor = e.target.value; });  
+document.getElementById("brushSize").addEventListener("input", e=>{ state.brushSize = Number(e.target.value); });  
+  
+document.getElementById("drawBtn").addEventListener("click", ()=>{  
+  state.mode = state.mode==="draw" ? "none" : "draw";  
+  syncUI();  
+  statusEl.textContent = state.mode==="draw"  
+    ? "Mode dessin activé : cliquez-glissez sur l’image ✏️"  
+    : "Mode dessin désactivé.";  
+});  
+document.getElementById("randomBtn").addEventListener("click", addRandomShapes);  
+document.getElementById("clearBtn").addEventListener("click", ()=>{  
+  state.strokes = []; state.shapes = [];  
+  render();  
+  statusEl.textContent = "Dessin et formes effacés.";  
+});  
+document.getElementById("resetBtn").addEventListener("click", resetAll);  
+  
+document.getElementById("downloadBtn").addEventListener("click", ()=>{  
+  if (!state.img){ statusEl.textContent = "Importez une image avant d’exporter."; return; }  
+  canvas.toBlob(blob=>{  
+    const url = URL.createObjectURL(blob);  
+    const a = document.createElement("a");  
+    const d = new Date();  
+    const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;  
+    a.href = url;  
+    a.download = `academie-adams-${stamp}.png`;  
+    a.click();  
+    URL.revokeObjectURL(url);  
+    statusEl.textContent = "✅ Export PNG téléchargé — Académie Adam's.";  
+  },"image/png");  
+});  
+  
+/* =====================================================  
+   VIDÉO — DIAPORAMA ANIMÉ  
+===================================================== */  
+const videoState = {  
+  images: [],       // { img, name, thumbUrl }  
+  duration: 3,      // secondes par image  
+  transition: 0.6,  // secondes de transition  
+  fps: 30,  
+  effect: "fade",  
+  isRecording: false,  
+  videoWidth: 0,  
+  videoHeight: 0  
+};  
+  
+let lastVideoUrl = null;  
+const videoFileInput = document.getElementById("videoFileInput");  
+const videoGallery = document.getElementById("videoGallery");  
+const genVideoBtn = document.getElementById("genVideoBtn");  
+const cancelVideoBtn = document.getElementById("cancelVideoBtn");  
+const videoProgressWrap = document.getElementById("videoProgressWrap");  
+const videoProgressBar = document.getElementById("videoProgressBar");  
+const videoProgressText = document.getElementById("videoProgressText");  
+const videoResult = document.getElementById("videoResult");  
+  
+function clampTransition(){  
+  return Math.min(videoState.transition, videoState.duration * 0.9);  
+}  
+  
+function getTotalVideoDuration(){  
+  const N = videoState.images.length;  
+  if (N === 0) return 0;  
+  const D = videoState.duration;  
+  const T = clampTransition();  
+  return (N - 1) * (D - T) + D;  
+}  
+  
+function calculateVideoDimensions(){  
+  const firstImg = videoState.images[0].img;  
+  const ratio = firstImg.width / firstImg.height;  
+  const maxDim = 1280;  
+  let vw, vh;  
+  if (ratio >= 1){  
+    vw = Math.min(maxDim, firstImg.width);  
+    vh = Math.round(vw / ratio);  
+  } else {  
+    vh = Math.min(maxDim, firstImg.height);  
+    vw = Math.round(vh * ratio);  
+  }  
+  vw = Math.max(2, Math.floor(vw/2)*2);  
+  vh = Math.max(2, Math.floor(vh/2)*2);  
+  return { width: vw, height: vh };  
+}  
+  
+function getSupportedMimeType(){  
+  const types = [  
+    "video/webm;codecs=vp9",  
+    "video/webm;codecs=vp8",  
+    "video/webm",  
+    "video/mp4;codecs=h264",  
+    "video/mp4"  
+  ];  
+  if (typeof MediaRecorder === "undefined") return "";  
+  for (const t of types){  
+    if (MediaRecorder.isTypeSupported(t)) return t;  
+  }  
+  return "";  
+}  
+  
+/* --- Galerie vidéo --- */  
+function updateVideoGallery(){  
+  videoGallery.innerHTML = "";  
+  videoState.images.forEach((item, index)=>{  
+    const div = document.createElement("div");  
+    div.className = "gallery-item";  
+    div.innerHTML = `  
+      <img src="${item.thumbUrl}" alt="Image ${index+1}">  
+      <span class="order-num">${index+1}</span>  
+      <button class="remove-btn" data-index="${index}" title="Retirer">×</button>  
+    `;  
+    videoGallery.appendChild(div);  
+  });  
+  
+  videoGallery.querySelectorAll(".remove-btn").forEach(btn=>{  
+    btn.addEventListener("click", e=>{  
+      if (videoState.isRecording) return;  
+      const idx = Number(e.target.dataset.index);  
+      videoState.images.splice(idx, 1);  
+      updateVideoGallery();  
+      updateVideoUI();  
+    });  
+  });  
+}  
+  
+function updateVideoUI(){  
+  const count = videoState.images.length;  
+  genVideoBtn.disabled = count === 0 || videoState.isRecording;  
+  if (count === 0){  
+    genVideoBtn.title = "Importez au moins une image";  
+    statusEl.textContent = "Importez des images dans la section 🎬 Vidéo pour créer un diaporama animé.";  
+  } else {  
+    genVideoBtn.title = "";  
+    const dur = getTotalVideoDuration();  
+    const est = (dur * 0.625).toFixed(1);  
+    statusEl.textContent =  
+      `🎬 Vidéo : ${count} image${count>1?'s':''} · ~${dur.toFixed(1)}s · ${videoState.fps} fps · ~${est} Mo`;  
+  }  
+}  
+  
+function addVideoImages(files){  
+  if (!files || files.length === 0) return;  
+  const promises = Array.from(files).map(file=>{  
+    return new Promise((resolve,reject)=>{  
+      const url = URL.createObjectURL(file);  
+      const img = new Image();  
+      img.onload = ()=> resolve({ img, name:file.name, thumbUrl:url });  
+      img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("Image invalide : "+file.name)); };  
+      img.src = url;  
+    });  
+  });  
+  Promise.all(promises)  
+    .then(items=>{  
+      videoState.images.push(...items);  
+      updateVideoGallery();  
+      updateVideoUI();  
+    })  
+    .catch(err=>{  
+      statusEl.textContent = "Erreur d'import : " + err.message;  
+    });  
+}  
+  
+videoFileInput.addEventListener("change", e=>{  
+  if (videoState.isRecording) return;  
+  addVideoImages(e.target.files);  
+  e.target.value = ""; // permet de réimporter les mêmes fichiers  
+});  
+  
+/* --- Paramètres vidéo --- */  
+document.getElementById("vidDuration").addEventListener("input", e=>{  
+  videoState.duration = Math.max(0.5, Number(e.target.value) || 3);  
+  updateVideoUI();  
+});  
+document.getElementById("vidTransition").addEventListener("input", e=>{  
+  videoState.transition = Math.max(0, Number(e.target.value) || 0);  
+  updateVideoUI();  
+});  
+document.getElementById("vidFps").addEventListener("change", e=>{  
+  videoState.fps = Number(e.target.value) || 30;  
+  updateVideoUI();  
+});  
+document.getElementById("vidEffect").addEventListener("change", e=>{  
+  videoState.effect = e.target.value;  
+});  
+  
+/* --- Pré-traitement (filtres + duotone) --- */  
+function preprocessVideoImages(){  
+  const s = state.settings;  
+  const { width:cw, height:ch } = calculateVideoDimensions();  
+  return videoState.images.map(item=>{  
+    const img = item.img;  
+    const c = document.createElement("canvas");  
+    c.width = cw; c.height = ch;  
+    const cctx = c.getContext("2d");  
+  
+    // Cover fit  
+    const imgRatio = img.width / img.height;  
+    const canvasRatio = cw / ch;  
+    let drawW, drawH;  
+    if (imgRatio > canvasRatio){  
+      drawH = ch; drawW = drawH * imgRatio;  
+    } else {  
+      drawW = cw; drawH = drawW / imgRatio;  
+    }  
+    const dx = (cw - drawW)/2;  
+    const dy = (ch - drawH)/2;  
+  
+    cctx.fillStyle = "#000";  
+    cctx.fillRect(0,0,cw,ch);  
+    cctx.filter = buildFilter(s);  
+    cctx.drawImage(img,dx,dy,drawW,drawH);  
+    cctx.filter = "none";  
+  
+    if (s.duotone) applyDuotone(cctx,cw,ch,s.duo1,s.duo2);  
+    return c;  
+  });  
+}  
+  
+/* --- Rendu d'une frame vidéo --- */  
+function renderVideoFrame(vctx, canvas, t, processedImages){  
+  const N = processedImages.length;  
+  const D = videoState.duration;  
+  const T = clampTransition();  
+  const step = D - T;  
+  const cw = canvas.width, ch = canvas.height;  
+  
+  vctx.save();  
+  vctx.fillStyle = "#000";  
+  vctx.fillRect(0,0,cw,ch);  
+  
+  for (let i=0;i<N;i++){  
+    const start = i * step;  
+    const localT = t - start;  
+    if (localT < 0 || localT > D) continue;  
+  
+    let alpha = 1;  
+    if (i > 0 && localT < T) alpha = Math.min(alpha, localT / T);  
+    if (i < N-1 && localT > D - T) alpha = Math.min(alpha, (D - localT) / T);  
+    if (alpha <= 0) continue;  
+  
+    let scale = 1;  
+    if (videoState.effect === "kenburns"){  
+      const p = localT / D;  
+      scale = 1 + 0.12 * p;  
+    }  
+  
+    vctx.save();  
+    vctx.globalAlpha = alpha;  
+  
+    if (scale > 1.0001){  
+      const sw = cw * scale;  
+      const sh = ch * scale;  
+      vctx.drawImage(processedImages[i], -(sw-cw)/2, -(sh-ch)/2, sw, sh);  
+    } else {  
+      vctx.drawImage(processedImages[i], 0, 0);  
+    }  
+    vctx.restore();  
+  }  
+  
+  // Grain + vignette cohérents  
+  if (state.settings.grain > 0) drawGrain(vctx, cw, ch, state.settings.grain);  
+  if (state.settings.vignette > 0) drawVignette(vctx, cw, ch, state.settings.vignette);  
+  
+  // Filigrane  
+  vctx.save();  
+  vctx.globalAlpha = 0.32;  
+  vctx.fillStyle = "#d4af37";  
+  vctx.font = "italic 16px Georgia, serif";  
+  vctx.textAlign = "right";  
+  vctx.textBaseline = "bottom";  
+  vctx.fillText("Académie Adam's", cw - 16, ch - 14);  
+  vctx.restore();  
+  
+  vctx.restore();  
+}  
+  
+/* --- Enregistrement vidéo --- */  
+function recordVideo(){  
+  return new Promise((resolve, reject)=>{  
+    if (videoState.images.length === 0){  
+      reject(new Error("Aucune image importée."));  
+      return;  
+    }  
+  
+    const mimeType = getSupportedMimeType();  
+    if (!mimeType){  
+      reject(new Error("Votre navigateur ne supporte pas MediaRecorder."));  
+      return;  
+    }  
+  
+    const { width:vw, height:vh } = calculateVideoDimensions();  
+    videoState.videoWidth = vw;  
+    videoState.videoHeight = vh;  
+  
+    const videoCanvas = document.createElement("canvas");  
+    videoCanvas.width = vw;  
+    videoCanvas.height = vh;  
+    const vctx = videoCanvas.getContext("2d");  
+  
+    // Pré-traitement (filtres + duotone)  
+    const processed = preprocessVideoImages();  
+  
+    const stream = videoCanvas.captureStream(videoState.fps);  
+    const recorder = new MediaRecorder(stream, {  
+      mimeType,  
+      videoBitsPerSecond: 5_000_000  
+    });  
+  
+    const chunks = [];  
+    recorder.ondataavailable = e=>{ if (e.data.size>0) chunks.push(e.data); };  
+    recorder.onstop = ()=>{  
+      stream.getTracks().forEach(t=>t.stop());  
+      const blob = new Blob(chunks, { type:mimeType.split(";")[0] });  
+      resolve(blob);  
+    };  
+    recorder.onerror = e=>{  
+      stream.getTracks().forEach(t=>t.stop());  
+      reject(e.error || new Error("Erreur d'enregistrement"));  
+    };  
+  
+    const totalDur = getTotalVideoDuration();  
+    const totalFrames = Math.ceil(totalDur * videoState.fps);  
+  
+    recorder.start();  
+  
+    let frame = 0;  
+    const startPerf = performance.now();  
+  
+    function tick(){  
+      if (!videoState.isRecording){  
+        // Annulé par l'utilisateur  
+        try { recorder.stop(); } catch(_){}  
+        return;  
+      }  
+  
+      if (frame >= totalFrames){  
+        // Laisser le temps à la dernière frame d'être capturée  
+        setTimeout(()=>{ try { recorder.stop(); } catch(_){} }, 250);  
+        return;  
+      }  
+  
+      const t = frame / videoState.fps;  
+      renderVideoFrame(vctx, videoCanvas, t, processed);  
+  
+      const pct = Math.round((frame / totalFrames) * 100);  
+      videoProgressBar.style.width = pct + "%";  
+      videoProgressText.textContent = pct + "%";  
+  
+      frame++;  
+  
+      // Cadence temps réel  
+      const targetMs = startPerf + (frame / videoState.fps) * 1000;  
+      const delay = Math.max(0, targetMs - performance.now());  
+      setTimeout(tick, delay);  
+    }  
+  
+    tick();  
+  });  
+}  
+  
+function showVideoResult(blob){  
+  if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);  
+  const url = URL.createObjectURL(blob);  
+  lastVideoUrl = url;  
+  
+  const ext = blob.type.includes("mp4") ? "mp4" : "webm";  
+  const d = new Date();  
+  const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;  
+  const filename = `academie-adams-video-${stamp}.${ext}`;  
+  const sizeMB = (blob.size / 1024 / 1024).toFixed(2);  
+  
+  videoResult.innerHTML = `  
+    <video controls playsinline src="${url}"></video>  
+    <a class="btn primary download" href="${url}" download="${filename}">  
+      💾 Télécharger la vidéo (${sizeMB} Mo, .${ext})  
+    </a>  
+  `;  
+  statusEl.textContent = `✅ Vidéo générée (${sizeMB} Mo) — Académie Adam's. Prête à télécharger.`;  
+}  
+  
+async function generateVideo(){  
+  if (videoState.isRecording) return;  
+  if (videoState.images.length === 0){  
+    statusEl.textContent = "Importez au moins une image avant de générer la vidéo.";  
+    return;  
+  }  
+  
+  videoState.isRecording = true;  
+  genVideoBtn.disabled = true;  
+  genVideoBtn.textContent = "⏳ Génération...";  
+  cancelVideoBtn.disabled = false;  
+  videoProgressWrap.style.display = "flex";  
+  videoProgressBar.style.width = "0%";  
+  videoProgressText.textContent = "0%";  
+  videoResult.innerHTML = "";  
+  
+  statusEl.textContent = "🎬 Génération en cours... Gardez cet onglet actif !";  
+  
+  try {  
+    const blob = await recordVideo();  
+    showVideoResult(blob);  
+  } catch (err){  
+    console.error(err);  
+    statusEl.textContent = "❌ Erreur vidéo : " + err.message;  
+  } finally {  
+    videoState.isRecording = false;  
+    genVideoBtn.disabled = videoState.images.length === 0;  
+    genVideoBtn.textContent = "🎬 Générer la vidéo";  
+    cancelVideoBtn.disabled = true;  
+    videoProgressWrap.style.display = "none";  
+  }  
+}  
+  
+genVideoBtn.addEventListener("click", generateVideo);  
+cancelVideoBtn.addEventListener("click", ()=>{  
+  if (videoState.isRecording){  
+    videoState.isRecording = false;  
+    statusEl.textContent = "⏹ Génération interrompue.";  
+  }  
+});  
+  
+/* =====================================================  
+   INITIALISATION  
+===================================================== */  
+syncUI();  
+render();  
+updateVideoGallery();  
+updateVideoUI();  
+  
+if (typeof MediaRecorder === "undefined"){  
+  statusEl.textContent = "⚠️ Votre navigateur ne supporte pas la génération vidéo (MediaRecorder). Utilisez Chrome, Firefox ou Edge récent.";  
+}  
+</script>  </body>  
+</html>
