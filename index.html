@@ -2,7 +2,10 @@
 <head>  
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1">  
-<title>Académie Adam's — Atelier Image & Vidéo Créatif</title>  
+<title>Académie Adam's — Atelier Image & Vidéo Créatif</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0714">
+<link rel="icon" href="icon-192.png">  
 <style>  
   :root{  
     --bg:#0a0714;  
@@ -710,7 +713,7 @@ document.getElementById("downloadBtn").addEventListener("click", ()=>{
     a.href = url;  
     a.download = `academie-adams-${stamp}.png`;  
     a.click();  
-    URL.revokeObjectURL(url);  
+    setTimeout(()=>URL.revokeObjectURL(url), 10000);  
     statusEl.textContent = "✅ Export PNG téléchargé — Académie Adam's.";  
   },"image/png");  
 });  
@@ -1115,5 +1118,8 @@ updateVideoUI();
 if (typeof MediaRecorder === "undefined"){  
   statusEl.textContent = "⚠️ Votre navigateur ne supporte pas la génération vidéo (MediaRecorder). Utilisez Chrome, Firefox ou Edge récent.";  
 }  
-</script>  </body>  
+</script>  <script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>  
 </html>
